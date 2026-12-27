@@ -66,7 +66,3 @@ A durable order timestamp drives PLACED → ACCEPTED → PREPARING → OUT_FOR_D
 
 Browser sessions use HTTP-only, SameSite=Strict cookies and Secure cookies under production HTTPS. The service checks browser origins, limits JSON body size, rate-limits identity creation and chat, and binds database operations with parameterized statements. `PUBLIC_ORIGIN` can pin a deployed browser origin. All external writes are simulated commerce actions.
 
-## Presentation assets
-
-`public/pantry.png` is original food imagery generated with the built-in image generation tool. Its prompt requested an edge-to-edge, three-panel editorial food photograph of paneer biryani on ochre, idli and sambar on banana leaf, and gulab jamun on pink, with natural window light and no typography. The UI uses these images for discovery prompts. The catalogue supplies the facts for individual dishes.
-

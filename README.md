@@ -1,6 +1,8 @@
 # Twiggy Genie
 
-An ordering assistant for six Indian cities. Tell Genie what you want to eat, review the kitchen, portions, price and ETA, then confirm. External assistants can use the same eight authenticated MCP tools. All orders and delivery events are simulated.
+Twiggy serves a catalogue of 120 restaurants and 3,000 dishes across six Indian cities. Genie and external MCP clients share the same cart, dietary checks and checkout flow. Orders and delivery events are simulated.
+
+[Live app](https://twiggy-genie-kitchen.onrender.com) · [MCP endpoint](https://twiggy-genie-kitchen.onrender.com/mcp) · [Architecture](ARCHITECTURE.md)
 
 ![Genie with craving shortcuts, conversation, live cart and dietary preferences](docs/genie-desktop.png)
 
@@ -15,14 +17,14 @@ npm start
 
 Open [Genie on localhost](http://localhost:3000). A fresh browser gets a private guest cart in Bengaluru with a vegetarian diet and a ₹500 budget. Use the account icon to register or sign in. **Edit** opens the city, address, coordinates, diet, allergens and budget. Saving preferences starts a fresh cart.
 
-Try **“Find me something spicy under ₹300 that arrives in 30 minutes, no peanuts.”** Expand the tool trace. Try **“make it two”** or **“swap it for something less spicy.”** Genie checks the total again. **“Yes”** after a preview places the order. Tracking updates appear in the conversation. You can also browse the kitchens directly, repeat your last single-dish order with **“my usual”**, or try **“teekha paneer ₹300 ke andar.”**
+For example, “Find me something spicy under ₹300 that arrives in 30 minutes, no peanuts” starts a search. “Make it two” changes the quantity and recalculates the total. Genie shows the updated preview and waits for confirmation before placing the order.
 
 ## Connect an MCP client
 
-1. Create a fresh evaluator identity. Replace the base URL with the service URL when testing a deployment.
+1. Request a token for a fresh test user. For local testing, use `http://localhost:3000` as the base URL.
 
    ```sh
-   curl -sS -X POST http://localhost:3000/api/eval/token \
+   curl -sS -X POST https://twiggy-genie-kitchen.onrender.com/api/eval/token \
      -H 'Content-Type: application/json' \
      -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
    ```
@@ -30,16 +32,16 @@ Try **“Find me something spicy under ₹300 that arrives in 30 minutes, no pea
    On Windows PowerShell:
 
    ```powershell
-   $base = 'http://localhost:3000'
+   $base = 'https://twiggy-genie-kitchen.onrender.com'
    $profile = @{diet='veg'; allergens=@('peanut'); city='Bengaluru'; budget=500}
    $token = (Invoke-RestMethod "$base/api/eval/token" -Method Post -ContentType 'application/json' -Body ($profile | ConvertTo-Json)).token
    ```
 
 2. Choose **Streamable HTTP**, set the URL to `<base>/mcp` and add the `Authorization` header with value `Bearer <token>`. The token response has exactly one field, `{"token":"..."}`. Each request creates a new user. Tokens expire after seven days.
-3. Initialize the connection and list tools. The official MCP Inspector CLI discovered all eight locally. In Inspector’s web client, use its Streamable HTTP connection settings and custom header. A reproducible SDK smoke test creates its own user and places and cancels one simulated order.
+3. List tools in MCP Inspector or another MCP client. To check the full checkout flow, the SDK smoke test creates a fresh user, places a simulated order, tracks it and cancels it.
 
    ```sh
-   npm run smoke -- http://localhost:3000
+   npm run smoke -- https://twiggy-genie-kitchen.onrender.com
    ```
 
 | Tool | Input and behavior |
@@ -77,13 +79,13 @@ The browser check uses an installed Chromium browser. Set `CHROME_PATH` if it is
 | Mean end-to-end latency per intent | 148.65 ms |
 | Model inference cost for the run | US$0 |
 
-IDs 15 and 29 request chicken biryani in Delhi and Pune. Neither city has that dish. IDs 20 and 34 request an eligible dessert under ₹150 in Mumbai and Hyderabad. Both cities lack a qualifying option. These four count as misses in strict success. The evaluator also checks IDs 5 and 6 carefully. There is no paneer biryani in Pune, so Genie quotes an explicitly named substitute before changing anything. The requested “Spice House 7” differs from the actual R007, so Genie asks for clarification.
+Four requests counted as misses. IDs 15 and 29 requested chicken biryani in Delhi and Pune, where the catalogue has none. IDs 20 and 34 requested dessert under ₹150 in Mumbai and Hyderabad, where no dish met the dietary and price limits.
 
 The script provisions a user, sends the original text over HTTP, reads the chat stream, audits the cart against the source JSON, checks for premature orders, then answers yes when a preview was offered. Latency includes provisioning and audit requests. Tool-call counts cover the agent's actual MCP traffic. The scorer exits unsuccessfully on constraint violations and unexpected misses. Local checks use a disposable database. Set `EVAL_BASE_URL` to exercise a running deployment. External provider cost is marked unverified. [Recorded per-intent results and traces](docs/eval-results.json)
 
 ## Deployment
 
-[Deploy the free demo to Render](https://render.com/deploy?repo=https://github.com/Manuboby02/twiggy-genie-kitchen). Review the blueprint, deploy it, and open the service URL. Run `npm run smoke -- https://YOUR-SERVICE.onrender.com` from this repository to verify it. Health is available at `/healthz` and the remote MCP endpoint is `/mcp`.
+The public deployment runs one Docker web service configured in `render.yaml`. Render checks `GET /healthz` for readiness. [Deploy a separate instance](https://render.com/deploy?repo=https://github.com/Manuboby02/twiggy-genie-kitchen)
 
 The free Render configuration stores SQLite on the web service filesystem. Restarts, spin-downs and redeployments reset user data. For durable hosting, mount a persistent volume at `/app/var` on a single instance. Docker can run with a named volume locally:
 
