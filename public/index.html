@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-IN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153e33"><title>Twiggy · Genie Kitchen</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><div class="topbar"><a href="#genie" class="brand" aria-label="Twiggy home"><span class="brandmark" aria-hidden="true">✳</span>twiggy<span class="branddot">.</span></a>
+<nav aria-label="Main navigation"><button data-page="genie" class="active"><i data-icon="spark"></i> Genie</button><button data-page="kitchens"><i data-icon="store"></i> Kitchens</button><button data-page="orders"><i data-icon="receipt"></i> Orders</button></nav>
+<div class="head-actions"><button id="location"><i data-icon="pin"></i><span id="city">Bengaluru</span><i data-icon="chevron"></i></button><button id="account" class="avatar" aria-label="Account"><i data-icon="user"></i></button></div></div></header>
+<main><section class="workspace">
+<div id="geniePage">
+<div class="overline online"><b></b> GENIE ONLINE</div>
+<h1>What are you <em>craving?</em></h1>
+<p class="intro">Tell me what sounds good. I’ll find a match for your taste, budget, and delivery time.</p>
+<div class="section-label"><i data-icon="spark"></i> Try a craving</div>
+<div class="cravings">
+<button class="card" data-prompt="Find me a spicy biryani under ₹300"><div class="food food1"></div><span class="card-body"><small>BIRYANI</small><strong>Bring the heat</strong><span>Spicy & under ₹300</span></span><i data-icon="arrow"></i></button>
+<button class="card" data-prompt="Find a mild South Indian meal"><div class="food food2"></div><span class="card-body"><small>SOUTH INDIAN</small><strong>Comfort food</strong><span>Something warm & mild</span></span><i data-icon="arrow"></i></button>
+<button class="card" data-prompt="A dessert under ₹200"><div class="food food3"></div><span class="card-body"><small>DESSERTS</small><strong>A sweet finish</strong><span>Dessert under ₹200</span></span><i data-icon="arrow"></i></button>
+</div>
+<section class="conversation"><div class="conv-head"><span class="section-label"><i data-icon="chat"></i> Conversation</span><button id="voiceout" class="text-button" aria-pressed="false"><i data-icon="volume"></i><span>Read aloud</span></button></div>
+<div id="messages" role="log" aria-live="polite"><div class="message"><span class="botmark">✳</span><div><small>GENIE</small><p>Hi, I’m Genie. What can I get you today?</p></div></div></div>
+<form id="composer"><input id="prompt" maxlength="1500" autocomplete="off" aria-label="Message Genie" placeholder="Ask Genie for a dish, a swap, or your usual…" required><button type="button" id="mic" aria-label="Dictate a message"><i data-icon="mic"></i></button><button type="submit" id="send" aria-label="Send message"><i data-icon="send"></i></button></form>
+</section></div>
+<section id="kitchensPage" hidden><div class="overline">LOCAL DIRECTORY</div><h1>Nearby <em>kitchens.</em></h1><p class="intro">Explore open kitchens that match your preferences.</p><input class="search" id="kitchenSearch" placeholder="Search by kitchen or cuisine" aria-label="Filter kitchens"><div id="directory"></div></section>
+<section id="ordersPage" hidden><div class="overline">ORDER HISTORY</div><h1>Your <em>orders.</em></h1><p class="intro">Follow your meal from the kitchen to your door.</p><div id="orders"></div></section>
+</section>
+<aside><section class="ticket"><div class="ticket-head"><div class="overline">ORDER SUMMARY</div><div class="ticket-title"><h2>Your cart</h2><span id="count">0 items</span></div></div><div id="cart"></div></section>
+<section class="prefs"><div class="pref-head"><span class="section-label"><i data-icon="sliders"></i> Your preferences</span><button id="edit" class="text-button">Edit <i data-icon="pencil"></i></button></div><dl id="prefs"></dl></section>
+<div class="side-note"><i data-icon="shield"></i><span>You confirm every order before it reaches the kitchen.</span></div></aside></main>
+<dialog id="dialog"><div class="dialog-top"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="dialogContent"></div></dialog>
+<div id="toast" role="status" hidden></div></body></html>
+

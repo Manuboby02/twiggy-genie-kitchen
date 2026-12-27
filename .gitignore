@@ -1,0 +1,8 @@
+node_modules/
+.env
+var/
+dataset.zip
+*.sqlite*
+test-results/
+playwright-report/
+
