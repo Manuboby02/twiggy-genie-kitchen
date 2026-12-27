@@ -302,6 +302,7 @@ async function send(text) {
         for (const t of [e.high_value ? 'Yes, review total' : 'Yes, place order', 'Not yet']) {
           const btn = document.createElement('button');
           btn.className = 'choice';
+          btn.disabled = true;
           btn.textContent = t;
           btn.onclick = () => send(t.startsWith('Yes') ? 'Yes' : 'Not yet');
           b.lastChild.append(btn);
@@ -343,6 +344,7 @@ async function send(text) {
   } finally {
     busy = false;
     $('#send').disabled = false;
+    all('.choice').forEach((button) => { button.disabled = false; });
     $('#prompt').focus();
   }
 }

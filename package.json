@@ -12,6 +12,7 @@
     "test": "node --test test/*.test.js",
     "eval": "node scripts/evaluate.js",
     "smoke": "node scripts/smoke.js",
+    "test:login": "node scripts/test-login.js",
     "test:browser": "node scripts/browser-check.js"
   },
   "dependencies": {

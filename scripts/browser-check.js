@@ -12,7 +12,8 @@ const executable =
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   ].find(existsSync);
 if (!executable) throw Error('Set CHROME_PATH to your Chromium browser executable.');
-const host = await startSandbox();
+const hostedUrl = process.argv[2];
+const host = hostedUrl ? undefined : await startSandbox();
 let browser;
 try {
   browser = await chromium.launch({ executablePath: executable, headless: true });
@@ -22,7 +23,7 @@ try {
   });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(host.url);
+  await page.goto(hostedUrl ?? host.url, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await page.getByText('None specified').waitFor();
   await page.locator('.food1').evaluate(async (el) => {
     const i = new Image();
@@ -33,7 +34,7 @@ try {
   await page.screenshot({ path: 'test-results/genie-desktop.png', fullPage: true });
   await page.getByRole('button', { name: /Comfort food/ }).click();
   await page.getByRole('button', { name: 'Yes, place order' }).waitFor();
-  assert.match(await page.locator('#count').innerText(), /1 item/);
+  await page.locator('#count').filter({ hasText: /^1 item$/ }).waitFor();
   await page.getByRole('button', { name: 'Yes, place order' }).click();
   await page.getByText('Order placed at', { exact: false }).waitFor();
   await page.getByText('Your cart is empty').waitFor();
@@ -53,5 +54,5 @@ try {
   );
 } finally {
   await browser?.close();
-  await host.close();
+  await host?.close();
 }

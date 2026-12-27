@@ -38,6 +38,15 @@ SQLite uses foreign keys, WAL and `BEGIN IMMEDIATE` transactions. Cart changes i
 
 The deployment model is one server instance per database on a durable filesystem. Read-only catalogue data lives in memory. The free Render blueprint is suitable for a short-lived demo. Durable service requires persistent storage.
 
+## Design trade-offs
+
+| Decision | Benefit | Cost |
+| --- | --- | --- |
+| One service and SQLite | Checkout, cart clearing and preview consumption commit in one transaction. Local setup needs one process. | A single writable database limits horizontal scaling. The free deployment can lose sessions and orders on restart. |
+| Genie calls MCP over HTTP | Genie exercises the same authentication, schemas and guardrails as external clients. | Each tool call adds a local HTTP round trip. |
+| Local planner by default | Judges can reproduce ordering and cost measurements without provider credentials. | Unfamiliar phrasing can trigger clarification. The optional model adds a network dependency. |
+| Elapsed-time delivery simulation | Status advances across restarts without a background worker. | Status and ETA approximate delivery. They do not incorporate live traffic or courier location. |
+
 ## Order rules
 
 1. Scope by the authenticated user's city. Use the dataset's `is_open` as the authoritative simulation flag. Display the supplied opening hours as metadata.

@@ -10,6 +10,8 @@ Twiggy serves a catalogue of 120 restaurants and 3,000 dishes across six Indian 
 
 Use Node.js 24 and npm. The official catalogue is included. The first start creates the SQLite database.
 
+The defaults work without API keys. For a custom port, database path or model provider, copy [.env.example](.env.example) to `.env` before starting the server.
+
 ```sh
 npm ci
 npm start
@@ -18,6 +20,35 @@ npm start
 Open [Genie on localhost](http://localhost:3000). A fresh browser gets a private guest cart in Bengaluru with a vegetarian diet and a ₹500 budget. Use the account icon to register or sign in. **Edit** opens the city, address, coordinates, diet, allergens and budget. Saving preferences starts a fresh cart.
 
 For example, “Find me something spicy under ₹300 that arrives in 30 minutes, no peanuts” starts a search. “Make it two” changes the quantity and recalculates the total. Genie shows the updated preview and waits for confirmation before placing the order.
+
+## Test logins
+
+Open the live app in a private window to order as a guest. To test email sign-in, run the following command from the cloned repo. It registers a separate account and prints its email and password in your terminal. Open the account icon in Genie, choose **Sign in**, and enter that pair.
+
+```sh
+npm run test:login -- https://twiggy-genie-kitchen.onrender.com
+```
+
+Each test account starts in Bengaluru with a ₹500 budget, a vegetarian diet and a peanut exclusion. Running `npm run test:login` without a URL targets localhost. The bearer-token flow below creates a separate account for MCP testing.
+
+## Feature status
+
+| Area | Status |
+| --- | --- |
+| Accounts and commerce (M1–M2) | Guest and email sessions, profiles, catalogue search, menus, per-user carts, checkout, tracking and cancellation are implemented. Delivery is simulated. |
+| MCP and guardrails (M3, M5) | All eight tools are available over authenticated Streamable HTTP. Commerce checks diet, allergens, budget and confirmation validity, including the second review above ₹2,000. |
+| Genie (M4) | Quantity edits, swaps, clarifying questions and checkout previews run through the MCP client. The default planner handles a bounded ordering vocabulary. |
+| Evaluation (M6) | All 40 supplied intents run end to end. The recorded run achieved 36 strict successes and zero measured constraint violations. |
+| Chat and tracking (G1–G3) | Streaming replies, tool traces, live cart updates and order status events are implemented. “My usual” repeats the most recent eligible single-dish order. |
+| Bonus features | Browser-dependent voice input and read-aloud, plus limited Hinglish ordering. Group ordering and weather-based suggestions are outside this release. |
+
+## AI usage log
+
+| Work | AI contribution | Verification |
+| --- | --- | --- |
+| Backend and MCP server | Codex wrote the commerce operations, authentication, schemas, confirmation flow and tests using the supplied catalogue. | Contract tests exercise isolation, unsafe edits, rollback, expiry and duplicate placement. The SDK smoke test exercises checkout against the deployed service. |
+| Genie and web app | Codex implemented the planner, chat, cart and tracking UI. An image-generation tool produced the food artwork on the three discovery cards. | A browser test follows a guest from a craving card through order confirmation and history. Dish prices and dietary labels come from the supplied JSON. |
+| Evaluation and delivery | Codex wrote the intent runner, Render configuration and documentation, ran the checks, and investigated the four catalogue misses. | The per-intent report includes failures, latency and tool counts. The default benchmark ran locally with zero model calls. |
 
 ## Connect an MCP client
 

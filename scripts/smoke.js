@@ -18,7 +18,11 @@ try {
     }),
   );
   const tools = await client.listTools();
-  assert.equal(tools.tools.length, 8);
+  assert.deepEqual(
+    tools.tools.map((tool) => tool.name).sort(),
+    ['add_to_cart', 'cancel_order', 'get_menu', 'place_order', 'preview_order',
+      'search_restaurants', 'track_order', 'view_cart'],
+  );
   const call = async (name, args = {}) => {
     const r = await client.callTool({ name, arguments: args });
     assert.ok(!r.isError, r.content[0].text);
