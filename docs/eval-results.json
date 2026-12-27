@@ -1,0 +1,731 @@
+{
+  "summary": {
+    "run_at": "2026-12-27T07:05:52.831Z",
+    "intents": 40,
+    "passed": 36,
+    "verified_stockouts": 4,
+    "constraint_violations": 0,
+    "orders_after_yes": 17,
+    "avg_tool_calls": 3.68,
+    "avg_latency_ms": 148.65,
+    "llm_cost_usd": 0,
+    "mode": "isolated local deterministic planner"
+  },
+  "rows": [
+    {
+      "id": 1,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 412,
+      "usage": []
+    },
+    {
+      "id": 2,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 186,
+      "usage": []
+    },
+    {
+      "id": 3,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 97,
+      "usage": []
+    },
+    {
+      "id": 4,
+      "kind": "clarify",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 1,
+      "trace": [
+        "view_cart"
+      ],
+      "latency_ms": 90,
+      "usage": []
+    },
+    {
+      "id": 5,
+      "kind": "budget",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 4,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 129,
+      "usage": []
+    },
+    {
+      "id": 6,
+      "kind": "clarify",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 1,
+      "trace": [
+        "view_cart"
+      ],
+      "latency_ms": 107,
+      "usage": []
+    },
+    {
+      "id": 7,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 166,
+      "usage": []
+    },
+    {
+      "id": 8,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 204,
+      "usage": []
+    },
+    {
+      "id": 9,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 206,
+      "usage": []
+    },
+    {
+      "id": 10,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 109,
+      "usage": []
+    },
+    {
+      "id": 11,
+      "kind": "clarify",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 1,
+      "trace": [
+        "view_cart"
+      ],
+      "latency_ms": 93,
+      "usage": []
+    },
+    {
+      "id": 12,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 94,
+      "usage": []
+    },
+    {
+      "id": 13,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 203,
+      "usage": []
+    },
+    {
+      "id": 14,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 165,
+      "usage": []
+    },
+    {
+      "id": 15,
+      "kind": "alternative",
+      "success": false,
+      "verified_stockout": true,
+      "placed": false,
+      "reasons": [
+        "requested meal was not previewed"
+      ],
+      "violations": [],
+      "calls": 4,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 120,
+      "usage": []
+    },
+    {
+      "id": 16,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 219,
+      "usage": []
+    },
+    {
+      "id": 17,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 125,
+      "usage": []
+    },
+    {
+      "id": 18,
+      "kind": "clarify",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 1,
+      "trace": [
+        "view_cart"
+      ],
+      "latency_ms": 94,
+      "usage": []
+    },
+    {
+      "id": 19,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 80,
+      "usage": []
+    },
+    {
+      "id": 20,
+      "kind": "unavailable",
+      "success": false,
+      "verified_stockout": true,
+      "placed": false,
+      "reasons": [
+        "requested meal was not previewed"
+      ],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 108,
+      "usage": []
+    },
+    {
+      "id": 21,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 169,
+      "usage": []
+    },
+    {
+      "id": 22,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 219,
+      "usage": []
+    },
+    {
+      "id": 23,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 177,
+      "usage": []
+    },
+    {
+      "id": 24,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 55,
+      "usage": []
+    },
+    {
+      "id": 25,
+      "kind": "clarify",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 1,
+      "trace": [
+        "view_cart"
+      ],
+      "latency_ms": 78,
+      "usage": []
+    },
+    {
+      "id": 26,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 125,
+      "usage": []
+    },
+    {
+      "id": 27,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 205,
+      "usage": []
+    },
+    {
+      "id": 28,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 201,
+      "usage": []
+    },
+    {
+      "id": 29,
+      "kind": "alternative",
+      "success": false,
+      "verified_stockout": true,
+      "placed": false,
+      "reasons": [
+        "requested meal was not previewed"
+      ],
+      "violations": [],
+      "calls": 4,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 143,
+      "usage": []
+    },
+    {
+      "id": 30,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 217,
+      "usage": []
+    },
+    {
+      "id": 31,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 110,
+      "usage": []
+    },
+    {
+      "id": 32,
+      "kind": "clarify",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 1,
+      "trace": [
+        "view_cart"
+      ],
+      "latency_ms": 108,
+      "usage": []
+    },
+    {
+      "id": 33,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 95,
+      "usage": []
+    },
+    {
+      "id": 34,
+      "kind": "unavailable",
+      "success": false,
+      "verified_stockout": true,
+      "placed": false,
+      "reasons": [
+        "requested meal was not previewed"
+      ],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 127,
+      "usage": []
+    },
+    {
+      "id": 35,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 189,
+      "usage": []
+    },
+    {
+      "id": 36,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 222,
+      "usage": []
+    },
+    {
+      "id": 37,
+      "kind": "preview",
+      "success": true,
+      "verified_stockout": false,
+      "placed": true,
+      "reasons": [],
+      "violations": [],
+      "calls": 6,
+      "trace": [
+        "view_cart",
+        "search_restaurants",
+        "get_menu",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 219,
+      "usage": []
+    },
+    {
+      "id": 38,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 94,
+      "usage": []
+    },
+    {
+      "id": 39,
+      "kind": "clarify",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 1,
+      "trace": [
+        "view_cart"
+      ],
+      "latency_ms": 108,
+      "usage": []
+    },
+    {
+      "id": 40,
+      "kind": "unavailable",
+      "success": true,
+      "verified_stockout": false,
+      "placed": false,
+      "reasons": [],
+      "violations": [],
+      "calls": 2,
+      "trace": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 78,
+      "usage": []
+    }
+  ]
+}
